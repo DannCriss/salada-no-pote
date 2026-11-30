@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 .ticker i{width:8px;height:8px;border-radius:50%;background:var(--butter);display:inline-block}
 @keyframes run{to{transform:translateX(-50%)}}
 .nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
 .logo b{width:36px;height:36px;border-radius:12px 12px 12px 4px;background:var(--tang);color:var(--cream);display:grid;place-items:center;font-size:16px;transform:rotate(-6deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .logo:hover b{transform:rotate(6deg) scale(1.08)}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--choc);color:var(--cream);font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
@@ -116,8 +116,18 @@ h1 .t path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s 1.1s eas
 .card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px}
 .price{font-weight:800;font-size:30px;letter-spacing:-.03em;line-height:1}
 .price small{display:block;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:3px}
+.acts{display:flex;align-items:center;gap:10px}
+.card .tl{display:block}
+.card .buy{display:inline-flex!important;align-items:center;background:var(--tang)!important;color:#fff!important;font-family:inherit!important;font-weight:800!important;font-size:15px!important;line-height:1!important;padding:14px 18px!important;border-radius:999px!important;border:0!important;box-shadow:0 10px 20px -10px rgba(232,84,32,.8)!important;text-decoration:none!important;width:auto!important;height:auto!important;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .2s}
+.card .buy:hover{transform:translateY(-2px) scale(1.04);background:var(--tang2)!important}
+.ckm{position:fixed;inset:0;z-index:1000;background:rgba(43,26,18,.7);display:grid;place-items:center;padding:16px}
+.ckm .box{position:relative;width:600px;max-width:100%;height:min(90vh,920px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.ckm iframe{position:relative;width:100%;height:100%;border:0;display:block;background:transparent}
+.ckm .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-weight:700}
+.ckm .x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:var(--choc);color:var(--cream);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 0 4px #fff}
+.ckm .x:hover{background:var(--tang)}
 .go{width:50px;height:50px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-items:center;font-size:20px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .2s}
-.card:hover .go{transform:rotate(-45deg) scale(1.08);background:var(--tang)}
+.card .go:hover{transform:rotate(-45deg) scale(1.08);background:var(--tang)}
 .how{background:var(--butter);position:relative;padding:100px 0 110px}
 .how .wave{fill:var(--butter)}
 .how h2{text-align:center}
@@ -150,6 +160,17 @@ details p{padding:0 24px 22px;color:var(--choc2)}
 .end h2 .hand{color:var(--butter);font-size:.75em;display:block;transform:rotate(-2deg);letter-spacing:0}
 .end .btn{margin-top:34px}
 .end footer{margin-top:80px;padding-top:26px;border-top:1px solid rgba(255,246,230,.15);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;opacity:.75}
+[hidden]{display:none!important}
+.navr{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;background:#fff;border:2px solid var(--choc);border-radius:999px;padding:3px;gap:2px}
+.lang button{font-family:inherit;font-weight:800;font-size:13px;letter-spacing:.05em;color:var(--choc);background:none;border:0;border-radius:999px;padding:7px 11px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{background:var(--cream2)}
+.lang button[aria-pressed="true"]{background:var(--choc);color:var(--butter)}
+.soontag{position:absolute;inset:0;display:grid;place-items:center;z-index:6;font-family:'Caveat Brush',cursive;font-size:clamp(46px,6vw,76px);color:var(--choc);transform:rotate(-6deg);text-align:center;line-height:1}
+.soon{grid-column:1/-1;background:#fff;border-radius:26px;padding:50px 28px;text-align:center}
+.soon h3{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.03em;font-weight:800;line-height:1.05}
+.soon p{max-width:540px;margin:12px auto 26px;color:var(--choc2)}
+.soon .btn{animation:none;border:0;font-family:inherit;cursor:pointer}
 @media (max-width:980px){
  .hgrid{grid-template-columns:1fr}
  .stack{height:440px;max-width:520px;margin:10px auto 0;width:100%}
@@ -160,6 +181,8 @@ details p{padding:0 24px 22px;color:var(--choc2)}
 @media (max-width:620px){
  body{font-size:16px}
  .nav .pill{display:none}
+ .logo{font-size:16px;gap:8px}
+ .lang button{padding:7px 9px}
  .hero{padding:10px 0 100px}
  .stack{height:340px}
  .sticker{width:96px;height:96px}
@@ -185,33 +208,41 @@ details p{padding:0 24px 22px;color:var(--choc2)}
 <div class="ticker" aria-hidden="true"><div class="row" id="tick"></div></div>
 
 <header class="wrap nav">
- <a class="logo" href="#"><b>GP</b>Guias Práticos</a>
- <a class="pill" href="#guias">Ver os 11 guias ↓</a>
+ <a class="logo" href="#"><b id="logoB">GP</b><span id="logoName">Guias Práticos</span></a>
+ <div class="navr">
+  <div class="lang" role="group" id="langs" aria-label="Idioma">
+   <button type="button" data-l="pt" aria-pressed="true" title="Português">PT</button>
+   <button type="button" data-l="en" aria-pressed="false" title="English">EN</button>
+   <button type="button" data-l="de" aria-pressed="false" title="Deutsch">DE</button>
+  </div>
+  <a class="pill" href="#guias" id="pillAll">Ver os 19 guias ↓</a>
+ </div>
 </header>
 
 <section class="hero">
  <div class="wrap hgrid">
   <div>
-   <span class="kick"><i></i>Acesso imediato · garantia de 7 dias</span>
-   <h1><span class="w"><span>Guias</span></span> <span class="w"><span style="animation-delay:.08s">curtos</span></span> <span class="w"><span style="animation-delay:.16s">pra</span></span> <span class="w"><span style="animation-delay:.24s">resolver</span></span> <span class="w"><span style="animation-delay:.32s">a</span></span> <span class="w"><span class="t" style="animation-delay:.4s">vida real<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C 90 4, 200 4, 396 18" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/></svg></span></span></h1>
-   <p class="lead">Ebooks diretos ao ponto sobre cozinha, casa, dinheiro e vendas. Passo a passo, exemplos de verdade e bônus prontos para imprimir.</p>
+   <span class="kick"><i></i><span id="kick">Acesso imediato · garantia de 7 dias</span></span>
+   <h1 id="h1"></h1>
+   <p class="lead" id="lead"></p>
    <div class="cta-row">
-    <a class="btn" href="#guias">Escolher meu guia <span class="ar">→</span></a>
-    <span class="note">A partir de <b>R$ 27</b><br>pagamento único</span>
+    <a class="btn" href="#guias" id="cta1">Escolher meu guia <span class="ar">→</span></a>
+    <span class="note" id="note"></span>
    </div>
   </div>
   <div class="stack" id="stack">
    <div class="blob"></div><div class="blob b2"></div>
    <div class="fan" id="fan"></div>
-   <div class="sticker"><div><b>+50</b><small>bônus nos<br>guias</small></div></div>
+   <div class="soontag" id="soonTag" hidden></div>
+   <div class="sticker" id="sticker"><div><b id="stB">+70</b><small id="stS">bônus nos<br>guias</small></div></div>
   </div>
  </div>
 </section>
 
-<section class="dark">
+<section class="dark" id="shelf">
  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-180,40 C0,80 180,0 360,40 C540,80 720,0 900,40 C1080,80 1260,0 1440,40 C1620,80 1800,0 1980,40 L1980,80 L-180,80 Z"/></svg>
  <div class="shelf">
-  <div class="wrap"><h2>A estante inteira, girando</h2><p class="sub">Passe o mouse para parar. Clique em qualquer capa para ver o guia completo.</p></div>
+  <div class="wrap"><h2 id="shelfH"></h2><p class="sub" id="shelfP"></p></div>
   <div class="marq"><div class="row" id="m1"></div></div>
   <div class="marq rev"><div class="row" id="m2"></div></div>
  </div>
@@ -221,13 +252,14 @@ details p{padding:0 24px 22px;color:var(--choc2)}
 <section class="sec" id="guias">
  <div class="wrap">
   <div class="head">
-   <div><span class="hand">escolha pelo assunto</span><h2>Todos os guias</h2></div>
-   <div class="tabs" role="group" aria-label="Filtrar guias por tema">
-    <button type="button" data-f="todos" aria-pressed="true">Todos</button>
-    <button type="button" data-f="cozinha" aria-pressed="false">Cozinha</button>
-    <button type="button" data-f="casa" aria-pressed="false">Casa e família</button>
-    <button type="button" data-f="dinheiro" aria-pressed="false">Dinheiro</button>
-    <button type="button" data-f="vendas" aria-pressed="false">Vendas e trabalho</button>
+   <div><span class="hand" id="hand"></span><h2 id="allH"></h2></div>
+   <div class="tabs" role="group" id="tabs">
+    <button type="button" data-f="todos" aria-pressed="true"></button>
+    <button type="button" data-f="cozinha" aria-pressed="false"></button>
+    <button type="button" data-f="casa" aria-pressed="false"></button>
+    <button type="button" data-f="dinheiro" aria-pressed="false"></button>
+    <button type="button" data-f="vendas" aria-pressed="false"></button>
+    <button type="button" data-f="bemestar" aria-pressed="false"></button>
    </div>
   </div>
   <div class="grid" id="grid"></div>
@@ -237,88 +269,231 @@ details p{padding:0 24px 22px;color:var(--choc2)}
 <section class="how">
  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-180,40 C0,80 180,0 360,40 C540,80 720,0 900,40 C1080,80 1260,0 1440,40 C1620,80 1800,0 1980,40 L1980,80 L-180,80 Z"/></svg>
  <div class="wrap">
-  <h2>Do clique ao PDF em minutos</h2>
+  <h2 id="howH"></h2>
   <div class="trail">
    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M125 26 C 220 110, 300 -50, 375 26 S 540 110, 625 26 S 790 -50, 875 26"/><path class="mask" id="trailMask" d="M125 26 C 220 110, 300 -50, 375 26 S 540 110, 625 26 S 790 -50, 875 26"/></svg>
-   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Escolha o guia</h3><p>Veja tudo o que tem dentro antes de decidir.</p></div>
-    <div class="step"><div class="n">2</div><h3>Pague seguro</h3><p>Pix, boleto ou cartão, pela Hotmart ou pela Kiwify.</p></div>
-    <div class="step"><div class="n">3</div><h3>Receba na hora</h3><p>O PDF e os bônus chegam no seu e-mail.</p></div>
-    <div class="step"><div class="n">7</div><h3>Dias de garantia</h3><p>Não gostou? Peça o reembolso pela plataforma.</p></div>
-   </div>
+   <div class="steps" id="steps"></div>
   </div>
  </div>
  <svg class="wave bot" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-180,40 C0,80 180,0 360,40 C540,80 720,0 900,40 C1080,80 1260,0 1440,40 C1620,80 1800,0 1980,40 L1980,80 L-180,80 Z"/></svg>
 </section>
 
-<div class="wrap nums">
- <div><b data-n="11">11</b><span>guias práticos</span></div>
- <div><b data-n="52">52</b><span>bônus para usar e imprimir</span></div>
- <div><b data-n="7">7</b><span>dias de garantia em todos</span></div>
+<div class="wrap nums" id="nums">
+ <div><b id="n1" data-n="19">19</b><span id="s1"></span></div>
+ <div><b id="n2" data-n="74">74</b><span id="s2"></span></div>
+ <div><b id="n3" data-n="7">7</b><span id="s3"></span></div>
 </div>
 
 <section class="faq">
  <div class="wrap">
-  <h2>Ficou alguma dúvida?</h2>
-  <details><summary>Os guias são impressos?<i>+</i></summary><p>Não. Todos são ebooks em PDF, para ler no celular, no tablet ou no computador. Os checklists, planners e cartões dos bônus podem ser impressos em casa.</p></details>
-  <details><summary>Como recebo o material?<i>+</i></summary><p>Logo depois da confirmação do pagamento, você recebe o acesso por e-mail pela plataforma onde comprou. No Pix, a liberação costuma ser em poucos minutos.</p></details>
-  <details><summary>Posso comprar mais de um guia?<i>+</i></summary><p>Pode. Cada guia tem a sua página e o seu pagamento, e todos têm a mesma garantia de 7 dias.</p></details>
-  <details><summary>E se eu não gostar?<i>+</i></summary><p>Você tem 7 dias de garantia em qualquer guia. É só pedir o reembolso pela própria Hotmart ou Kiwify e receber o valor integral.</p></details>
-  <details><summary>Os guias substituem um profissional?<i>+</i></summary><p>Não. São materiais educativos e práticos. Em temas de saúde, finanças ou comportamento, eles não substituem a orientação individual de um profissional.</p></details>
+  <h2 id="faqH"></h2>
+  <div id="faqL"></div>
  </div>
 </section>
 
 <section class="end">
  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M-180,40 C0,80 180,0 360,40 C540,80 720,0 900,40 C1080,80 1260,0 1440,40 C1620,80 1800,0 1980,40 L1980,80 L-180,80 Z"/></svg>
  <div class="wrap">
-  <h2><span class="hand">bora?</span>Seu próximo passo<br>cabe num PDF.</h2>
-  <a class="btn" href="#guias">Escolher meu guia <span class="ar">→</span></a>
-  <footer><span><b>Guias Práticos</b> · Ebooks para resolver a vida real</span><span>Pagamentos pela Hotmart e pela Kiwify · © 2026</span></footer>
+  <h2 id="endH"></h2>
+  <a class="btn" href="#guias" id="cta2">Escolher meu guia <span class="ar">→</span></a>
+  <footer><span id="foot1"></span><span id="foot2"></span></footer>
  </div>
 </section>
 
 <script>
+// Cada ebook tem o campo l (idioma): 'pt', 'en' ou 'de'.
+// Para lançar um livro em inglês ou alemão, basta adicionar uma linha aqui com l:'en' ou l:'de'.
 var G=[
- {s:'primeiro-mil.jpg',u:'https://primeiro-mil.vercel.app/',t:'Primeiro Mil em 90 Dias',c:'dinheiro',k:'Dinheiro',col:'#F7B5A8',d:'Um plano de 13 semanas, uma meta por semana, para fazer seus primeiros R$ 1.000 extras com o que você já sabe fazer.',p:'R$ 27',b:'5 bônus + planilha'},
- {s:'cabeca-leve.jpg',u:'https://guias-praticos-cabeca-leve.vercel.app/',t:'Cabeça Leve',c:'vendas',k:'Trabalho',col:'#C9D3FF',d:'ChatGPT e Claude para organizar a rotina, a casa e o trabalho em 15 minutos por semana, sem pagar assinatura.',p:'R$ 27',b:'6 bônus'},
- {s:'o-perfil-invisivel.jpg',u:'https://o-perfil-invisivel.vercel.app/',t:'O Perfil Invisível',c:'vendas',k:'Vendas',col:'#F3CFC6',d:'Do perfil vazio à primeira venda de produtos digitais no Instagram, sem mostrar o rosto. Com plano de 30 dias.',p:'R$ 27',b:'5 bônus'},
- {s:'renda-de-pantufa.jpg',u:'https://renda-de-pantufa.vercel.app/',t:'Renda de Pantufa',c:'dinheiro',k:'Renda extra',col:'#BFE3C8',d:'50 ideias de renda extra para fazer de casa, com quanto investir, onde achar clientes e como cobrar.',p:'R$ 27',b:'5 bônus'},
- {s:'combinado-e-combinado.webp',u:'https://combinado-e-combinado.vercel.app/',t:'Combinado é Combinado!',c:'casa',k:'Família',col:'#FFE38A',d:'Rotina com crianças de 2 a 12 anos, quadro de tarefas, limites de tela e combinados que a família cria junta.',p:'R$ 27',b:'9 bônus'},
- {s:'casa-leve-30-dias.jpg',u:'https://casa-leve-30-dias.vercel.app/',t:'Casa Leve em 30 Dias',c:'casa',k:'Casa',col:'#FBD9A8',d:'Organize a casa inteira em tarefas de 10 a 20 minutos, sem maratona de faxina e sem gastar com organizadores.',p:'R$ 27',b:'5 bônus'},
- {s:'do-oi-ao-pix.jpg',u:'https://do-oi-ao-pix.vercel.app/',t:'Do “Oi” ao Pix',c:'vendas',k:'Vendas',col:'#FFC7A8',d:'Transforme conversas em vendas pelo WhatsApp Business com o Método OI·PIX e 40 mensagens prontas.',p:'R$ 27',b:'5 bônus'},
- {s:'forca-no-prato.jpg',u:'https://forca-no-prato.vercel.app/',t:'Força no Prato',c:'cozinha',k:'Cozinha',col:'#F7C9D0',d:'30 receitas proteicas para mulheres com rotina real, do café da manhã ao docinho da tarde.',p:'R$ 27',b:'5 bônus'},
- {s:'lambeu-o-pote.png',u:'https://lambeu-o-pote.vercel.app/',t:'Lambeu o Pote!',c:'cozinha',k:'Pets',col:'#FFE0A3',d:'30 receitas naturais de petiscos para cães, sem sal, sem açúcar e sem conservantes. Tem bônus para gatos.',p:'R$ 27',b:'4 bônus'},
- {s:'salada-no-pote.jpg',u:'https://saladasnopote.vercel.app/',t:'30 Receitas de Salada no Pote',c:'cozinha',k:'Cozinha',col:'#D6E8C4',d:'Com 1 hora no domingo, almoços saudáveis que ficam fresquinhos até 5 dias.',p:'R$ 39,90',b:'2 bônus'},
- {s:'fora-do-rotativo.jpg',u:'https://fora-do-rotativo.vercel.app/',t:'Fora do Rotativo',c:'dinheiro',k:'Dinheiro',col:'#BFE3D3',d:'Um plano semana a semana para a dívida do cartão parar de crescer e acabar em 90 dias.',p:'R$ 27',b:'planilha de bônus'}
+ {l:'pt',s:'primeiro-mil.jpg',u:'https://primeiro-mil.vercel.app/',t:'Primeiro Mil em 90 Dias',c:'dinheiro',k:'Dinheiro',col:'#F7B5A8',d:'Um plano de 13 semanas, uma meta por semana, para fazer seus primeiros R$ 1.000 extras com o que você já sabe fazer.',p:'R$ 27',b:'5 bônus + planilha'},
+ {l:'pt',s:'cabeca-leve.jpg',u:'https://guias-praticos-cabeca-leve.vercel.app/',t:'Cabeça Leve',c:'vendas',k:'Trabalho',col:'#C9D3FF',d:'ChatGPT e Claude para organizar a rotina, a casa e o trabalho em 15 minutos por semana, sem pagar assinatura.',p:'R$ 27',b:'6 bônus'},
+ {l:'pt',s:'o-perfil-invisivel.jpg',u:'https://o-perfil-invisivel.vercel.app/',t:'O Perfil Invisível',c:'vendas',k:'Vendas',col:'#F3CFC6',d:'Do perfil vazio à primeira venda de produtos digitais no Instagram, sem mostrar o rosto. Com plano de 30 dias.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'renda-de-pantufa.jpg',u:'https://renda-de-pantufa.vercel.app/',t:'Renda de Pantufa',c:'dinheiro',k:'Renda extra',col:'#BFE3C8',d:'50 ideias de renda extra para fazer de casa, com quanto investir, onde achar clientes e como cobrar.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'cuca-brincante.jpg',hm:'J108502364T',u:'https://hotmart.com/pt-br/marketplace/produtos/cuca-brincante-100-atividades-de-logica-para-criancas-de-3-a-5-anos/J108502364T',t:'Cuca Brincante',c:'casa',k:'Família',col:'#BFE6E0',d:'100 atividades de lógica para imprimir, para crianças de 3 a 5 anos aprenderem brincando longe das telas.',p:'R$ 27',b:'com bônus'},
+ {l:'pt',s:'combinado-e-combinado.webp',kw:'https://pay.kiwify.com.br/Mdb0YVZ',u:'https://combinado-e-combinado.vercel.app/',t:'Combinado é Combinado!',c:'casa',k:'Família',col:'#FFE38A',d:'Rotina com crianças de 2 a 12 anos, quadro de tarefas, limites de tela e combinados que a família cria junta.',p:'R$ 27',b:'9 bônus'},
+ {l:'pt',s:'casa-leve-30-dias.jpg',kw:'https://pay.kiwify.com.br/J6187Pc',u:'https://casa-leve-30-dias.vercel.app/',t:'Casa Leve em 30 Dias',c:'casa',k:'Casa',col:'#FBD9A8',d:'Organize a casa inteira em tarefas de 10 a 20 minutos, sem maratona de faxina e sem gastar com organizadores.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'do-oi-ao-pix.jpg',hm:'D108510346C',u:'https://do-oi-ao-pix.vercel.app/',t:'Do “Oi” ao Pix',c:'vendas',k:'Vendas',col:'#FFC7A8',d:'Transforme conversas em vendas pelo WhatsApp Business com o Método OI·PIX e 40 mensagens prontas.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'forca-no-prato.jpg',u:'https://forca-no-prato.vercel.app/',t:'Força no Prato',c:'cozinha',k:'Cozinha',col:'#F7C9D0',d:'30 receitas proteicas para mulheres com rotina real, do café da manhã ao docinho da tarde.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'lambeu-o-pote.png',hm:'K108500863X',u:'https://lambeu-o-pote.vercel.app/',t:'Lambeu o Pote!',c:'cozinha',k:'Pets',col:'#FFE0A3',d:'30 receitas naturais de petiscos para cães, sem sal, sem açúcar e sem conservantes. Tem bônus para gatos.',p:'R$ 27',b:'4 bônus'},
+ {l:'pt',s:'salada-no-pote.jpg',hm:'S89571800O',u:'https://saladasnopote.vercel.app/',t:'30 Receitas de Salada no Pote',c:'cozinha',k:'Cozinha',col:'#D6E8C4',d:'Com 1 hora no domingo, almoços saudáveis que ficam fresquinhos até 5 dias.',p:'R$ 39,90',b:'2 bônus'},
+ {l:'pt',s:'respira-que-passa.webp',hm:'K108719847G',u:'https://respira-que-passa.vercel.app/',t:'Respira, Que Passa',c:'bemestar',k:'Bem-estar',col:'#D9CCF2',d:'7 técnicas de 1 a 5 minutos para acalmar a ansiedade do dia a dia, em qualquer lugar.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'ceia-sem-sufoco.jpg',hm:'E108718310C',u:'https://ceia-sem-sufoco.vercel.app/',t:'Ceia Sem Sufoco',c:'cozinha',k:'Natal',col:'#F4C7B8',d:'30 receitas de Natal e um cronograma dia a dia para deixar quase tudo pronto antes do dia 24.',p:'R$ 27',b:'6 bônus'},
+ {l:'pt',s:'marmita-de-domingo.jpg',hm:'H108474455J',u:'https://hotmart.com/pt-br/marketplace/produtos/marmita-de-domingo-10-marmitas-em-2-horas/H108474455J',t:'Marmita de Domingo',c:'cozinha',k:'Cozinha',col:'#FFD9A0',d:'Cozinhe uma vez no domingo e saia com 10 marmitas prontas em cerca de 2 horas, com cardápios e lista de compras.',p:'R$ 27',b:'planner de bônus'},
+ {l:'pt',s:'marinadas.png',hm:'O90292405Q',u:'https://hotmart.com/pt-br/marketplace/produtos/guia-defenitivo-das-marinadas/O90292405Q',t:'Guia Definitivo das Marinadas',c:'cozinha',k:'Cozinha',col:'#F2C2A7',d:'Mais de 30 receitas de marinadas para carnes, aves, peixes e pratos vegetarianos, com dicas de preparo.',p:'R$ 39,90',b:'+30 receitas'},
+ {l:'pt',s:'macarons.png',hm:'W91140633M',u:'https://hotmart.com/pt-br/marketplace/produtos/receitas-para-um-macaron-perfeito/W91140633M',t:'Receitas para um Macaron Perfeito',c:'cozinha',k:'Confeitaria',col:'#F9CFDA',d:'Receitas de macarons passo a passo, dos sabores clássicos aos diferentes, para fazer em casa ou vender.',p:'R$ 29,90',b:'passo a passo'},
+ {l:'pt',s:'fechou-assinou.webp',kw:'https://pay.kiwify.com.br/bRmo4iU',u:'https://fechou-assinou.vercel.app/',t:'Fechou, Assinou!',c:'vendas',k:'Social media',col:'#F9D9A6',d:'Kit para social media freelancer: contrato, proposta, tabela de preços e calculadora prontos para editar.',p:'R$ 27',b:'6 bônus'},
+ {l:'pt',s:'copiou-postou.webp',kw:'https://pay.kiwify.com.br/OOqmIG8',u:'https://copiou-postou.vercel.app/',t:'Copiou, Postou.',c:'vendas',k:'Social media',col:'#D9E4B8',d:'30 dias de posts planejados e 150 legendas prontas para adaptar a qualquer nicho.',p:'R$ 27',b:'5 bônus'},
+ {l:'pt',s:'fora-do-rotativo.jpg',hm:'R108474376H',u:'https://fora-do-rotativo.vercel.app/',t:'Fora do Rotativo',c:'dinheiro',k:'Dinheiro',col:'#BFE3D3',d:'Um plano semana a semana para a dívida do cartão parar de crescer e acabar em 90 dias.',p:'R$ 27',b:'planilha de bônus'}
 ];
-function img(x,lazy){return '<img src="/capas/'+x.s+'" alt="Capa do ebook '+x.t+'"'+(lazy?' loading="lazy"':'')+' decoding="async">'}
-var tk=['Cozinha','Casa e família','Dinheiro','Renda extra','Vendas','Pets','Rotina','Acesso imediato','Garantia de 7 dias','Bônus para imprimir'],h='';
-for(var r=0;r<4;r++)tk.forEach(function(t){h+='<span>'+t+'<i></i></span>'});
-document.getElementById('tick').innerHTML=h;
-document.getElementById('fan').innerHTML=[3,0,9,6,4].map(function(i){return '<a href="'+G[i].u+'">'+img(G[i])+'</a>'}).join('');
-function strip(a){var s='';for(var r=0;r<2;r++)a.forEach(function(i){s+='<a href="'+G[i].u+'"'+(r?' tabindex="-1" aria-hidden="true"':'')+'>'+img(G[i])+'</a>'});return s}
-document.getElementById('m1').innerHTML=strip([0,1,2,3,4,5]);
-document.getElementById('m2').innerHTML=strip([6,7,8,9,10,2]);
-document.getElementById('grid').innerHTML=G.map(function(x){return '<a class="card" data-c="'+x.c+'" href="'+x.u+'"><div class="top" style="--c:'+x.col+'"><span class="tag">'+x.k+'</span>'+img(x,true)+'</div><div class="body"><h3>'+x.t+'</h3><p>'+x.d+'</p><div class="foot"><div class="price">'+x.p+'<small>'+x.b+'</small></div><span class="go" aria-hidden="true">→</span></div></div></a>'}).join('');
-var cards=[].slice.call(document.querySelectorAll('.card'));
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-cards.forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms';io.observe(c)});
-if(matchMedia('(hover:hover)').matches)cards.forEach(function(c){
- c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0ms';c.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)'});
- c.addEventListener('mouseleave',function(){c.style.transform=''})});
+// hm = código do checkout Hotmart (abre o pagamento em pop-up no site); kw = link de pagamento da Kiwify
+// Capas que aparecem no leque do topo, por idioma (se faltar, usa as 5 primeiras)
+var FAN={pt:['renda-de-pantufa.jpg','primeiro-mil.jpg','salada-no-pote.jpg','do-oi-ao-pix.jpg','combinado-e-combinado.webp']};
+// Total de bônus por idioma (contador e selo)
+var BONUS={pt:74};
+
+var L={
+ pt:{html:'pt-BR',ab:'GP',name:'Guias Práticos',title:'Guias Práticos | Ebooks para resolver a vida real',desc:'Ebooks curtos e diretos ao ponto sobre cozinha, casa e família, dinheiro, renda extra e vendas. Com bônus para imprimir e garantia de 7 dias.',
+  langLabel:'Idioma',pill:'Ver os {n} guias ↓',pillSoon:'Em breve ↓',kick:'Acesso imediato · garantia de 7 dias',
+  h1:['Guias','curtos','pra','resolver','a'],h1t:'vida real',
+  lead:'Ebooks diretos ao ponto sobre cozinha, casa, dinheiro e vendas. Passo a passo, exemplos de verdade e bônus prontos para imprimir.',
+  cta:'Escolher meu guia',buy:'Comprar',more:'Ver detalhes',close:'Fechar',loading:'Carregando o pagamento seguro…',note:'A partir de <b>R$ 27</b><br>pagamento único',stS:'bônus nos<br>guias',soonTag:'em breve!',
+  ticker:['Cozinha','Casa e família','Dinheiro','Renda extra','Vendas','Pets','Rotina','Bem-estar','Acesso imediato','Garantia de 7 dias','Bônus para imprimir'],
+  shelfH:'A estante inteira, girando',shelfP:'Passe o mouse para parar. Clique em qualquer capa para ver o guia completo.',
+  hand:'escolha pelo assunto',allH:'Todos os guias',tabsLabel:'Filtrar guias por tema',
+  tabs:{todos:'Todos',cozinha:'Cozinha',casa:'Casa e família',dinheiro:'Dinheiro',vendas:'Vendas e trabalho',bemestar:'Bem-estar'},
+  alt:'Capa do ebook ',
+  soonH:'Novos guias chegando',soonP:'Ainda não temos guias neste idioma.',soonBtn:'Ver guias em português',
+  howH:'Do clique ao PDF em minutos',
+  steps:[['Escolha o guia','Veja tudo o que tem dentro antes de decidir.'],['Pague seguro','Pix, boleto ou cartão, pela Hotmart ou pela Kiwify.'],['Receba na hora','O PDF e os bônus chegam no seu e-mail.'],['Dias de garantia','Não gostou? Peça o reembolso pela plataforma.']],
+  nums:['guias práticos','bônus para usar e imprimir','dias de garantia em todos'],
+  faqH:'Ficou alguma dúvida?',
+  faq:[['Os guias são impressos?','Não. Todos são ebooks em PDF, para ler no celular, no tablet ou no computador. Os checklists, planners e cartões dos bônus podem ser impressos em casa.'],
+   ['Como recebo o material?','Logo depois da confirmação do pagamento, você recebe o acesso por e-mail pela plataforma onde comprou. No Pix, a liberação costuma ser em poucos minutos.'],
+   ['Posso comprar mais de um guia?','Pode. Cada guia tem a sua página e o seu pagamento, e todos têm a mesma garantia de 7 dias.'],
+   ['E se eu não gostar?','Você tem 7 dias de garantia em qualquer guia. É só pedir o reembolso pela própria Hotmart ou Kiwify e receber o valor integral.'],
+   ['Os guias substituem um profissional?','Não. São materiais educativos e práticos. Em temas de saúde, finanças ou comportamento, eles não substituem a orientação individual de um profissional.']],
+  endHand:'bora?',endH:'Seu próximo passo<br>cabe num PDF.',
+  foot1:'<b>Guias Práticos</b> · Ebooks para resolver a vida real',foot2:'Pagamentos pela Hotmart e pela Kiwify · © 2026'},
+
+ en:{html:'en',ab:'PG',name:'Practical Guides',title:'Practical Guides | Ebooks for real life',desc:'Short, straight-to-the-point ebooks on cooking, home and family, money, side income and sales. With printable bonuses and a 7-day guarantee.',
+  langLabel:'Language',pill:'See all {n} guides ↓',pillSoon:'Coming soon ↓',kick:'Instant access · 7-day guarantee',
+  h1:['Short','guides','to','sort','out'],h1t:'real life',
+  lead:'Straight-to-the-point ebooks on cooking, home, money and sales. Step by step, real examples and printable bonuses.',
+  cta:'Pick my guide',buy:'Buy now',more:'See details',close:'Close',loading:'Loading secure checkout…',note:'One-time payment',stS:'bonuses<br>included',soonTag:'coming soon!',
+  ticker:['Cooking','Home & family','Money','Side income','Sales','Pets','Routines','Well-being','Instant access','7-day guarantee','Printable bonuses'],
+  shelfH:'The whole shelf, spinning',shelfP:'Hover to pause. Click any cover to see the full guide.',
+  hand:'pick by topic',allH:'All guides',tabsLabel:'Filter guides by topic',
+  tabs:{todos:'All',cozinha:'Cooking',casa:'Home & family',dinheiro:'Money',vendas:'Sales & work',bemestar:'Well-being'},
+  alt:'Ebook cover: ',
+  soonH:'English guides are on the way',soonP:'Our first guides in English are coming soon. In the meantime, you can browse the collection in Portuguese.',soonBtn:'See guides in Portuguese',
+  howH:'From click to PDF in minutes',
+  steps:[['Pick your guide','See everything inside before you decide.'],['Pay securely','Checkout through a trusted payment platform.'],['Get it instantly','The PDF and bonuses land in your inbox.'],['Day guarantee','Not happy? Request a refund through the platform.']],
+  nums:['practical guides','bonuses to use and print','day guarantee on every guide'],
+  faqH:'Got questions?',
+  faq:[['Are the guides printed books?','No. They are all PDF ebooks you can read on your phone, tablet or computer. The checklists, planners and cards in the bonuses can be printed at home.'],
+   ['How do I get my guide?','As soon as your payment is confirmed, you get access by email from the platform you bought from.'],
+   ['Can I buy more than one guide?','Yes. Each guide has its own page and checkout, and all of them come with the same 7-day guarantee.'],
+   ['What if I don’t like it?','Every guide has a 7-day guarantee. Just request a refund through the platform and you get your money back in full.'],
+   ['Do the guides replace a professional?','No. They are practical, educational materials. For health, finance or behavior topics, they do not replace individual advice from a professional.']],
+  endHand:'ready?',endH:'Your next step<br>fits in a PDF.',
+  foot1:'<b>Practical Guides</b> · Ebooks for real life',foot2:'Secure checkout · © 2026'},
+
+ de:{html:'de',ab:'PR',name:'Praktische Ratgeber',title:'Praktische Ratgeber | E-Books für das echte Leben',desc:'Kurze E-Books, die auf den Punkt kommen: Küche, Haus und Familie, Geld, Nebeneinkommen und Verkauf. Mit Bonusmaterial zum Ausdrucken und 7 Tagen Garantie.',
+  langLabel:'Sprache',pill:'Alle {n} Ratgeber ↓',pillSoon:'Bald verfügbar ↓',kick:'Sofort verfügbar · 7 Tage Garantie',
+  h1:['Kurze','Ratgeber','für','das'],h1t:'echte Leben',
+  lead:'E-Books, die auf den Punkt kommen: Küche, Haushalt, Geld und Verkauf. Schritt für Schritt, mit echten Beispielen und Bonusmaterial zum Ausdrucken.',
+  cta:'Ratgeber auswählen',buy:'Jetzt kaufen',more:'Details ansehen',close:'Schließen',loading:'Sichere Bezahlung wird geladen…',note:'Einmalige Zahlung',stS:'Bonus-<br>materialien',soonTag:'bald da!',
+  ticker:['Küche','Haus & Familie','Geld','Nebeneinkommen','Verkauf','Haustiere','Alltag','Wohlbefinden','Sofort verfügbar','7 Tage Garantie','Bonus zum Ausdrucken'],
+  shelfH:'Das ganze Regal auf einen Blick',shelfP:'Mit der Maus anhalten. Auf ein Cover klicken, um den ganzen Ratgeber zu sehen.',
+  hand:'nach Thema wählen',allH:'Alle Ratgeber',tabsLabel:'Ratgeber nach Thema filtern',
+  tabs:{todos:'Alle',cozinha:'Küche',casa:'Haus & Familie',dinheiro:'Geld',vendas:'Verkauf & Arbeit',bemestar:'Wohlbefinden'},
+  alt:'E-Book-Cover: ',
+  soonH:'Deutsche Ratgeber sind in Arbeit',soonP:'Unsere ersten Ratgeber auf Deutsch erscheinen bald. Bis dahin kannst du dir die Sammlung auf Portugiesisch ansehen.',soonBtn:'Ratgeber auf Portugiesisch ansehen',
+  howH:'Vom Klick zum PDF in Minuten',
+  steps:[['Ratgeber wählen','Sieh dir vorher an, was alles drin ist.'],['Sicher bezahlen','Über eine vertrauenswürdige Zahlungsplattform.'],['Sofort erhalten','PDF und Bonusmaterial kommen per E-Mail.'],['Tage Garantie','Nicht zufrieden? Erstattung einfach über die Plattform anfordern.']],
+  nums:['praktische Ratgeber','Bonusmaterialien zum Nutzen und Ausdrucken','Tage Garantie auf jeden Ratgeber'],
+  faqH:'Noch Fragen?',
+  faq:[['Sind die Ratgeber gedruckte Bücher?','Nein. Alle Ratgeber sind E-Books im PDF-Format für Handy, Tablet oder Computer. Checklisten, Planer und Karten aus dem Bonusmaterial kannst du zu Hause ausdrucken.'],
+   ['Wie bekomme ich den Ratgeber?','Sobald die Zahlung bestätigt ist, bekommst du den Zugang per E-Mail von der Plattform, auf der du gekauft hast.'],
+   ['Kann ich mehrere Ratgeber kaufen?','Ja. Jeder Ratgeber hat seine eigene Seite und Bezahlung, und für alle gilt dieselbe 7-Tage-Garantie.'],
+   ['Und wenn er mir nicht gefällt?','Für jeden Ratgeber gilt eine 7-Tage-Garantie. Fordere die Erstattung einfach über die Plattform an und du bekommst den vollen Betrag zurück.'],
+   ['Ersetzen die Ratgeber eine Fachperson?','Nein. Es sind praktische, informative Materialien. Bei Themen wie Gesundheit, Finanzen oder Verhalten ersetzen sie keine individuelle Beratung durch eine Fachperson.']],
+  endHand:'Los geht’s!',endH:'Dein nächster Schritt<br>passt in ein PDF.',
+  foot1:'<b>Praktische Ratgeber</b> · E-Books für das echte Leben',foot2:'Sichere Bezahlung · © 2026'}
+};
+var LANGS=['pt','en','de'];
+function $(id){return document.getElementById(id)}
+function pickLang(){
+ var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+ if(LANGS.indexOf(q)>-1)return q;
+ try{var s=localStorage.getItem('lang');if(LANGS.indexOf(s)>-1)return s}catch(e){}
+ var n=((navigator.languages&&navigator.languages[0])||navigator.language||'pt').slice(0,2).toLowerCase();
+ return LANGS.indexOf(n)>-1?n:'en';
+}
+var T,B,cards=[],hover=matchMedia('(hover:hover)').matches;
+function img(x,lazy){return '<img src="/capas/'+x.s+'" alt="'+T.alt+x.t+'"'+(lazy?' loading="lazy"':'')+' decoding="async">'}
+function strip(a){if(!a.length)return '';var list=a.slice();while(list.length<8)list=list.concat(a);var s='';for(var r=0;r<2;r++)list.forEach(function(x){s+='<a href="'+x.u+'"'+(r?' tabindex="-1" aria-hidden="true"':'')+'>'+img(x)+'</a>'});return s}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}})},{threshold:.12});
+
+function render(lang){
+ T=L[lang];B=G.filter(function(x){return x.l===lang});var has=B.length>0;
+ document.documentElement.lang=T.html;document.title=T.title;
+ var md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',T.desc);
+ [].forEach.call(document.querySelectorAll('#langs button'),function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ $('langs').setAttribute('aria-label',T.langLabel);
+ $('logoB').textContent=T.ab;$('logoName').textContent=T.name;
+ $('pillAll').textContent=has?T.pill.replace('{n}',B.length):T.pillSoon;
+ $('kick').textContent=T.kick;
+ var h=T.h1.map(function(w,i){return '<span class="w"><span style="animation-delay:'+(i*.08).toFixed(2)+'s">'+w+'</span></span>'}).join(' ');
+ h+=' <span class="w"><span class="t" style="animation-delay:'+(T.h1.length*.08).toFixed(2)+'s">'+T.h1t+'<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C 90 4, 200 4, 396 18" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/></svg></span></span>';
+ $('h1').innerHTML=h;
+ $('lead').textContent=T.lead;
+ $('cta1').innerHTML=T.cta+' <span class="ar">→</span>';$('cta2').innerHTML=T.cta+' <span class="ar">→</span>';
+ $('note').innerHTML=T.note;$('note').hidden=!has;
+ $('sticker').hidden=!has;$('stB').textContent='+'+Math.floor((BONUS[lang]||0)/10)*10;$('stS').innerHTML=T.stS;
+ $('soonTag').textContent=T.soonTag;$('soonTag').hidden=has;
+ var fl=(FAN[lang]||[]).map(function(s){return B.filter(function(x){return x.s===s})[0]}).filter(Boolean);
+ if(fl.length<5)fl=fl.concat(B.filter(function(x){return fl.indexOf(x)<0})).slice(0,5);
+ $('fan').innerHTML=fl.map(function(x){return '<a href="'+x.u+'">'+img(x)+'</a>'}).join('');
+ var tk='';for(var r=0;r<4;r++)T.ticker.forEach(function(t){tk+='<span>'+t+'<i></i></span>'});$('tick').innerHTML=tk;
+ $('shelf').hidden=!has;$('guias').style.paddingTop=has?'':'40px';$('shelfH').textContent=T.shelfH;$('shelfP').textContent=T.shelfP;
+ var half=Math.ceil(B.length/2);$('m1').innerHTML=strip(B.slice(0,half));$('m2').innerHTML=strip(B.slice(half).length?B.slice(half):B);
+ $('hand').textContent=T.hand;$('allH').textContent=T.allH;
+ $('tabs').hidden=!has;$('tabs').setAttribute('aria-label',T.tabsLabel);
+ [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.textContent=T.tabs[b.dataset.f];b.setAttribute('aria-pressed',b.dataset.f==='todos')});
+ if(has){
+  $('grid').innerHTML=B.map(function(x){var buy=x.hm?'<a href="https://pay.hotmart.com/'+x.hm+'?checkoutMode=2" class="buy" data-hm="'+x.hm+'">'+T.buy+'</a>':x.kw?'<a href="'+x.kw+'" class="buy">'+T.buy+'</a>':'';return '<div class="card" data-c="'+x.c+'"><a class="top" href="'+x.u+'" style="--c:'+x.col+'"><span class="tag">'+x.k+'</span>'+img(x,true)+'</a><div class="body"><a class="tl" href="'+x.u+'"><h3>'+x.t+'</h3><p>'+x.d+'</p></a><div class="foot"><div class="price">'+x.p+'<small>'+x.b+'</small></div><div class="acts">'+buy+'<a class="go" href="'+x.u+'" aria-label="'+T.more+': '+x.t+'" title="'+T.more+'">→</a></div></div></div></div>'}).join('');
+ }else{
+  $('grid').innerHTML='<div class="soon"><h3>'+T.soonH+'</h3><p>'+T.soonP+'</p><button type="button" class="btn" data-go="pt">'+T.soonBtn+' <span class="ar">→</span></button></div>';
+ }
+ cards=[].slice.call(document.querySelectorAll('.card'));
+ cards.forEach(function(c,i){c.style.transitionDelay=(i%3)*90+'ms';cio.observe(c)});
+ if(hover)cards.forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0ms';c.style.transform='perspective(900px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg)'});
+  c.addEventListener('mouseleave',function(){c.style.transform=''})});
+ $('howH').textContent=T.howH;
+ $('steps').innerHTML=T.steps.map(function(s,i){return '<div class="step"><div class="n">'+[1,2,3,7][i]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('');
+ $('nums').hidden=!has;
+ [[B.length,'n1','s1'],[BONUS[lang]||0,'n2','s2'],[7,'n3','s3']].forEach(function(v,i){var el=$(v[1]);el.dataset.n=v[0];if(el.dataset.done)el.textContent=v[0];$(v[2]).textContent=T.nums[i]});
+ $('faqH').textContent=T.faqH;
+ $('faqL').innerHTML=T.faq.map(function(q){return '<details><summary>'+q[0]+'<i>+</i></summary><p>'+q[1]+'</p></details>'}).join('');
+ $('endH').innerHTML='<span class="hand">'+T.endHand+'</span>'+T.endH;
+ $('foot1').innerHTML=T.foot1;$('foot2').textContent=T.foot2;
+}
+// Pagamento da Hotmart em janela dentro do site (no celular abre a página de pagamento inteira)
+function openCk(url){
+ closeCk();var m=document.createElement('div');m.className='ckm';m.id='ckm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+ m.innerHTML='<div class="box"><span class="ld">'+T.loading+'</span><iframe src="'+url+'" title="'+T.buy+'" allow="payment" allowpaymentrequest="true"></iframe><button type="button" class="x" aria-label="'+T.close+'">\u00d7</button></div>';
+ m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.x'))closeCk()});
+ document.body.appendChild(m);document.documentElement.style.overflow='hidden';m.querySelector('.x').focus();
+}
+function closeCk(){var m=$('ckm');if(m){m.remove();document.documentElement.style.overflow=''}}
+addEventListener('keydown',function(e){if(e.key==='Escape')closeCk()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hm]');if(b&&innerWidth>600){e.preventDefault();openCk(b.href)}});
+
+function setLang(l){
+ try{localStorage.setItem('lang',l)}catch(e){}
+ try{var u=new URL(location.href);if(l==='pt')u.searchParams.delete('lang');else u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+ render(l);
+}
+[].forEach.call(document.querySelectorAll('#langs button'),function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g){setLang(g.dataset.go);var s=$('guias');if(s)s.scrollIntoView()}});
+
 var bs=document.querySelectorAll('.tabs button');
 bs.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  var n=0;cards.forEach(function(c){var on=f==='todos'||c.dataset.c===f;c.hidden=!on;if(on){c.classList.remove('in');c.style.transitionDelay=(n++)*70+'ms';requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('in')})})}})})});
-var st=document.getElementById('stack'),fan=document.getElementById('fan');
-if(matchMedia('(hover:hover)').matches)st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();fan.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*18+'px,'+((e.clientY-r.top)/r.height-.5)*18+'px)'});
-var tm=document.getElementById('trailMask'),L=tm.getTotalLength();tm.style.strokeDasharray=L+' '+L;
-function trail(){var r=tm.closest('.trail').getBoundingClientRect(),v=innerHeight,p=Math.min(1,Math.max(0,(v-r.top)/(v*.7)));tm.style.strokeDashoffset=-L*p}
+
+render(pickLang());
+
+var st=$('stack'),fan=$('fan');
+if(hover)st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();fan.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*18+'px,'+((e.clientY-r.top)/r.height-.5)*18+'px)'});
+var tm=$('trailMask'),TL=tm.getTotalLength();tm.style.strokeDasharray=TL+' '+TL;
+function trail(){var r=tm.closest('.trail').getBoundingClientRect(),v=innerHeight,p=Math.min(1,Math.max(0,(v-r.top)/(v*.7)));tm.style.strokeDashoffset=-TL*p}
 addEventListener('scroll',trail,{passive:true});trail();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
- var no=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.n,t0=null;no.unobserve(el);
-  function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+ var no=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,t0=null;no.unobserve(el);
+  function f(t){t0=t0||t;var n=+el.dataset.n,k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else el.dataset.done=1}requestAnimationFrame(f)})},{threshold:.6});
  document.querySelectorAll('[data-n]').forEach(function(el){el.textContent='0';no.observe(el)});
-}
+}else document.querySelectorAll('[data-n]').forEach(function(el){el.dataset.done=1;el.textContent=el.dataset.n});
 </script>
 </body>
 </html>
